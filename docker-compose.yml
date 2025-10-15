@@ -11,19 +11,19 @@ services:
       - mysql_data:/var/lib/mysql
 
   backend:
-    image: suryakiran1993/dockeraws-backend:latest
+    image: chevurijahnavi/dockeraws-backend:latest
     container_name: springboot
     ports:
       - "2025:8080"
     depends_on:
       - mysqldb
     restart: on-failure
-
+#host:container
   frontend:
-    image: suryakiran1993/dockeraws-frontend:latest
+    image: chevurijahnavi/dockeraws-frontend:latest
     container_name: react
     ports:
-      - "3000:80"
+      - "3000:80"  
     depends_on:
       - backend
     restart: on-failure
